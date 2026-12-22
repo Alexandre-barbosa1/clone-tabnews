@@ -3,17 +3,20 @@ import orchestrator from "../orchestrator";
 beforeAll(async () => {
   await orchestrator.waitForAllServices();
 });
+describe("GET /api/v1/status ", () => {
+  describe("anonymous user ", () => {
+    test("Retrieving curreent systeem status", async () => {
+      const response = await fetch("http://localhost:3000/api/v1/status");
+      expect(response.status).toBe(200);
 
-test("Get to /api/v1/status should return 200", async () => {
-  const response = await fetch("http://localhost:3000/api/v1/status");
-  expect(response.status).toBe(200);
+      const responseBody = await response.json();
 
-  const responseBody = await response.json();
+      const parsedUpdateAt = new Date(responseBody.updated_at).toISOString();
+      expect(responseBody.updated_at).toEqual(parsedUpdateAt);
 
-  const parsedUpdateAt = new Date(responseBody.updated_at).toISOString();
-  expect(responseBody.updated_at).toEqual(parsedUpdateAt);
-
-  expect(responseBody.dependecies.database.version).toEqual("16.0");
-  expect(responseBody.dependecies.database.max_connections).toEqual(100); // Removido as aspas
-  expect(responseBody.dependecies.database.opened_connections).toEqual(1); // Removido as aspas
+      expect(responseBody.dependecies.database.version).toEqual("16.0");
+      expect(responseBody.dependecies.database.max_connections).toEqual(100); // Removido as aspas
+      expect(responseBody.dependecies.database.opened_connections).toEqual(1); // Removido as aspas
+    });
+  });
 });
