@@ -19,10 +19,9 @@ async function waitForAllServices() {
   }
 }
 async function clearDatabasee() {
-    await database.query("drop schema public cascade; create schema public;");
-  
+  await database.query("drop schema public cascade; create schema public;");
 }
 export default {
   waitForAllServices,
-  clearDatabasee
+  clearDatabasee,
 };
