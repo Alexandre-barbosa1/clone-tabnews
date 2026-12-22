@@ -5,8 +5,10 @@ beforeAll(async () => {
   await orchestrator.waitForAllServices();
   await database.query("drop schema public cascade; create schema public;");
 });
+describe("GET /api/v1/migrations ", () => {
+  describe("anonymous user ", () => { 
 
-test("Get to /api/v1/migrations should return 200", async () => {
+test("Running pending migrations", async () => {
   const response = await fetch("http://localhost:3000/api/v1/migrations");
 
   expect(response.status).toBe(200);
@@ -15,4 +17,6 @@ test("Get to /api/v1/migrations should return 200", async () => {
 
   expect(Array.isArray(responseBody)).toBe(true);
   expect(responseBody.length).toBeGreaterThan(0);
+});
+  });
 });
